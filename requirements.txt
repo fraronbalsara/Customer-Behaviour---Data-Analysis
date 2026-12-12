@@ -1,0 +1,11 @@
+# Data manipulation and analysis
+pandas
+numpy
+
+# Database connectivity (MySQL)
+SQLAlchemy
+mysql-connector-python
+
+# Jupyter notebook environment
+jupyter
+ipykernel

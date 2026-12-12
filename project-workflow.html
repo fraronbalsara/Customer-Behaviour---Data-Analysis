@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Behaviour Analytics — Project Workflow</title>
+<style>
+:root{--ink:#172554;--muted:#526078;--line:#cbd5e1;--panel:#fff;--bg:#f4f7fb;--accent:#2563eb}
+*{box-sizing:border-box} body{margin:0;padding:36px 20px;background:var(--bg);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+main{max-width:1080px;margin:auto} header{text-align:center;margin:0 auto 28px} h1{font-size:clamp(24px,4vw,36px);margin:0 0 8px} header p{color:var(--muted);margin:0}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;position:relative}
+.step{position:relative;text-align:left;border:1px solid #dbe3ef;border-radius:18px;padding:20px;background:var(--panel);box-shadow:0 8px 22px #1725540d;cursor:pointer;min-height:190px;color:inherit;transition:transform .18s,border-color .18s,box-shadow .18s}
+.step:hover,.step:focus-visible,.step[aria-expanded="true"]{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 12px 28px #2563eb20;outline:none}
+.number{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#e8efff;color:#1d4ed8;font-weight:800;font-size:13px}
+.emoji{display:block;font-size:34px;margin:12px 0 8px} .step-title{display:block;font-weight:750;font-size:18px} .tool{display:block;color:var(--muted);font-size:13px;margin-top:5px}
+.detail{display:block;margin-top:13px;padding-top:12px;border-top:1px solid #e2e8f0;color:#334155;font-size:14px}
+.arrow{position:absolute;right:-20px;top:45%;z-index:2;color:#64748b;font-size:22px;pointer-events:none}
+.hint{text-align:center;color:var(--muted);font-size:13px;margin:22px 0 0}
+@media(max-width:760px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.arrow{display:none}}
+@media(max-width:480px){body{padding:24px 14px}.flow{grid-template-columns:1fr}.step{min-height:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body><main>
+<header><h1>🔄 Customer Behaviour Analytics Workflow</h1><p>A six-stage journey from raw shopping data to actionable business recommendations.</p></header>
+<section class="flow" aria-label="Six-step project workflow"><button class="step" type="button" data-step="0" aria-expanded="false">
+      <span class="number">01</span><span class="emoji">📥</span>
+      <span class="step-title">Collect the Data</span>
+      <span class="tool">Python · CSV / dataset</span>
+      <span class="detail" id="detail-0" hidden>Import the retail customer dataset and review its structure, fields, and records.</span>
+    </button>
+<button class="step" type="button" data-step="1" aria-expanded="false">
+      <span class="number">02</span><span class="emoji">🧹</span>
+      <span class="step-title">Clean &amp; Prepare</span>
+      <span class="tool">Python · Pandas</span>
+      <span class="detail" id="detail-1" hidden>Handle missing values, correct data types, remove inconsistencies, and prepare analysis-ready data.</span>
+    </button>
+<button class="step" type="button" data-step="2" aria-expanded="false">
+      <span class="number">03</span><span class="emoji">🔎</span>
+      <span class="step-title">Explore the Data</span>
+      <span class="tool">Python · EDA</span>
+      <span class="detail" id="detail-2" hidden>Examine customer and purchase patterns, compare variables, and identify trends worth investigating.</span>
+    </button>
+<button class="step" type="button" data-step="3" aria-expanded="false">
+      <span class="number">04</span><span class="emoji">🗃️</span>
+      <span class="step-title">Analyse with SQL</span>
+      <span class="tool">SQL · MySQL / PostgreSQL / SQL Server</span>
+      <span class="detail" id="detail-3" hidden>Load the prepared data into a relational database and answer business questions with SQL queries.</span>
+    </button>
+<button class="step" type="button" data-step="4" aria-expanded="false">
+      <span class="number">05</span><span class="emoji">📊</span>
+      <span class="step-title">Build the Dashboard</span>
+      <span class="tool">Power BI</span>
+      <span class="detail" id="detail-4" hidden>Create an interactive Power BI dashboard to communicate customer behaviour and purchasing insights.</span>
+    </button>
+<button class="step" type="button" data-step="5" aria-expanded="false">
+      <span class="number">06</span><span class="emoji">💡</span>
+      <span class="step-title">Share the Findings</span>
+      <span class="tool">Report · Presentation</span>
+      <span class="detail" id="detail-5" hidden>Summarise key discoveries and translate them into practical recommendations in a report and presentation.</span>
+    </button></section>
+<p class="hint">Select any stage to view what happens during that part of the project.</p>
+</main>
+<script>
+document.querySelectorAll('.step').forEach(button => {
+  button.addEventListener('click', () => {
+    const wasOpen = button.getAttribute('aria-expanded') === 'true';
+    document.querySelectorAll('.step').forEach(item => {
+      item.setAttribute('aria-expanded', 'false');
+      item.querySelector('.detail').hidden = true;
+    });
+    if (!wasOpen) {
+      button.setAttribute('aria-expanded', 'true');
+      button.querySelector('.detail').hidden = false;
+    }
+  });
+});
+</script>
+</body></html>
